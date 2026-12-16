@@ -1,0 +1,11 @@
+# Build and review
+
+Use a fresh checkout, 64-bit Windows, PowerShell 7, VS 2022 Build Tools with Desktop C++ and Windows SDK, CMake 3.22+, Python 3.12+ and Inno Setup 6.4.3. All paths below are relative to the repository. The public history starts at the preview snapshot. Keep profile data, machine logs, SDK archives and binary assets out of Git.
+
+1. Run ./Scripts/prepare-tools.ps1 for checksum-pinned JUCE 8.0.8, ASIO headers from JUCE 8.0.14 and the Inno installer. The corresponding source ZIP already contains the Windows framework sources and build/asio. The packaging script uses the original JUCE archive to assemble a new source ZIP. Install Inno and provide the ISCC.exe path below.
+2. Set $env:GRAND_STUDIO_C5_DIR to an absolute writable directory. Run python Scripts/samples.py --download in a fresh content folder, or omit --download to verify an existing folder. Allow 5 GB for acquisition. Keep regions.txt beside SalamanderGrandPianoV3_48khz24bit. The shipped natural SFZ conversion is deterministic data. Do not edit the original WAVs.
+3. Run ./Scripts/build-release.ps1 -Version 0.1.0 followed by ctest --test-dir build/dist -C Release --output-on-failure. From build/dist run python ../../verify.py. Use isolated test profiles and restore the original sample rate after hardware tests. Never run bench while performing.
+4. Run ./Scripts/build-installer.ps1 -Version 0.1.0 -ISCC '<path to ISCC.exe>'. For a separate redirected local installer test add -QA and use another -OutputDir. Confirm install, update, shared content, shortcuts, uninstall and unchanged user state on a disposable machine.
+5. Run ./Scripts/package-release.ps1 then ./Scripts/verify-release.ps1. The default output is build/out. Supply the same version and output directory at each step. Use a clean tagged checkout with a matching pushed tag and gh auth login. ./Scripts/publish-release.ps1 creates a draft only. Inspect all remote artifacts, license texts and tests before any visibility change. -PublishAfterReview requires a public repository and matching asset hashes. No automatic publishing on push.
+
+Do not include private settings in issues. For code contributions include a regression test and license-compatible sources. Changes to the audio path require comparisons with the reference renders. WAV data remains under its own license.
