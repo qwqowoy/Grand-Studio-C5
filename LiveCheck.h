@@ -21,6 +21,10 @@ struct LiveCheck:Timer {
   if(step==0){
    log<<panel.summary<<" "<<d.dev->getName()<<" "<<panel.port.getText()<<std::endl;
    {auto out=root.getChildFile("audio.png").createOutputStream();if(out){out->setPosition(0);out->truncate();PNGImageFormat().writeImageToStream(panel.createComponentSnapshot(panel.getLocalBounds()),*out);}}
+   if(args.contains("--isolated-desktop")){
+    auto out=root.getChildFile(args.contains("-read")?"english.png":"chinese.png").createOutputStream();
+    if(out){out->setPosition(0);out->truncate();PNGImageFormat().writeImageToStream(e.createComponentSnapshot(e.getLocalBounds()),*out);}
+   }
    if(args.contains("-read")){
     auto name=w.slots.read(0);Controls slot;
     auto xml=XmlDocument::parse(root.getChildFile("device-3.xml"));

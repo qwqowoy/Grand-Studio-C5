@@ -22,7 +22,7 @@ for sha,name in items[1:]:
  if name.endswith("Retuned.sfz"):continue
  if digest(root/name)!=sha:raise ValueError(name)
  if name.endswith(".wav"):
-  waves.append('Source: "{#Assets}\\'+name.replace("/","\\")+'"; DestDir: "{#Samples}\\{#Lib}\\48khz24bit"; Components: samples; Flags: ignoreversion')
+  waves.append('Source: "{#Assets}\\'+name.replace("/","\\")+'"; DestDir: "{#Samples}\\{#Lib}\\48khz24bit"; Components: samples; Flags: ignoreversion; Check: NeedWave(' + repr(Path(name).name) + ", " + repr(sha) + ')')
 if len(waves)!=641:raise ValueError("sample count")
 if (base/"regions.txt").read_text()!=(root/"regions.txt").read_text():raise ValueError("map")
 (base/"build").mkdir(exist_ok=True)

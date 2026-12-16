@@ -29,7 +29,7 @@ struct Live:JUCEApplication{
    auto dir=c5Folder();
    bool testing=args.contains("--p3-qa-");
    if(testing){
-    dir=File::getCurrentWorkingDirectory().getChildFile("LiveQA");dir.createDirectory();
+    dir=(args.contains("--isolated-desktop") ? File::getSpecialLocation(File::tempDirectory).getChildFile("GrandStudioC5-DesktopAcceptance") : File::getCurrentWorkingDirectory()).getChildFile("LiveQA");dir.createDirectory();
     if(args.contains("-missing"))dir=dir.getChildFile("Missing");
     device->piano.work.slots.folder=dir.getChildFile("User");device->bench=true;
     if(args.contains("-missing")){

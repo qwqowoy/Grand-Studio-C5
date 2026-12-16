@@ -21,3 +21,5 @@ JUCE modules are used under GNU AGPL version 3. The JUCE 8.0.8 bundled VST 3.7.1
 Build inputs are pinned by JUCE release, asio-headers.sha256 and vendored Signalsmith headers. JUCE's bundled codec, graphics and typography revisions are those in the 8.0.8 source archive. The SDKs for AU, AAX and Android are not used. No external SFZ player. Microsoft Visual C++ 14.44 x64 static runtime is linked by MSVC. Windows system libraries are supplied by Windows. No SDK installer or compiler is part of Setup.
 
 Installer built with Inno Setup 6.4.3 by Jordan Russell and Martijn Laan (notices/Inno.txt). Traditional Chinese messages from the upstream unofficial translation by Enfeng Tsao, based on Samuel Lee's translation, revision is-6_4_3. The Inno Setup license covers the distributed installer components subject to their own notices. GitHub CLI and Python are development tools only.
+
+The 256 × 256 Windows icon in assets/Grand.ico is owner-supplied, licensed under AGPL-3.0-only with this preview. See CREDITS.md. Test tools Pedalboard 0.9.26, NumPy 2.5.5 and REAPER are separate local hosts or validation tools, not linked or shipped with the instrument.

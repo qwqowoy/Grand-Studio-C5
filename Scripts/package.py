@@ -8,13 +8,13 @@ out.mkdir(exist_ok=True,parents=True)
 prefix="GrandStudioC5-v"+v
 def sources():
  files=['.gitignore','CMakeLists.txt','LICENSE','THIRD_PARTY_NOTICES.md','SAMPLE_LICENSE.md','CREDITS.md','LICENSE-NOTES.md','README.md','README.zh-TW.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','RELEASE_NOTES.md','regions.txt','SHA256SUMS','asio-headers.sha256','ReaperQA.lua','verify.py']
- files+=('Bank.h Bench.h Check3.h Controls.h Curve.h Device.h Editor.h Effects.h Hall.h Keyboard.h Library.h LiveCheck.h MidiPage.h Panel.h Player.h Slots.h Tips.h Velocity.h VelocityView.h Voices.h Work.h Live.cpp Piano.cpp Test.cpp assets/Grand.png').split()
+ files+=('Bank.h Bench.h Check3.h Controls.h Curve.h Device.h Editor.h Effects.h Hall.h Keyboard.h Library.h LiveCheck.h MidiPage.h Panel.h Player.h Slots.h Tips.h Velocity.h VelocityView.h Voices.h Work.h Live.cpp Piano.cpp Test.cpp assets/Grand.png assets/Grand.ico assets/Grand.rc').split()
  for d in ['Scripts','Installer','docs','notices','third_party/signalsmith']:
   files.extend(p.relative_to(root).as_posix() for p in (root/d).iterdir() if p.is_file() and p.suffix in {'.txt','.md','.h','.html','.png','.ps1','.py','.iss','.isl'})
  for name in files:
   p=root/name
   if p.is_symlink() or not p.is_file():raise ValueError(name)
-  if p.suffix!='.png' and re.search(rb'(?i)[a-z]:[\\/]users[\\/]|(?:github_pat_|gh[pousr]_)[\w]{15,}|-----BEGIN [A-Z ]*PRIVATE KEY',p.read_bytes()):raise ValueError(name)
+  if p.suffix not in ('.png','.ico') and re.search(rb'(?i)[a-z]:[\\/]users[\\/]|(?:github_pat_|gh[pousr]_)[\w]{15,}|-----BEGIN [A-Z ]*PRIVATE KEY',p.read_bytes()):raise ValueError(name)
   yield p,name
 if '--tree' in sys.argv:
  for p,name in sources():

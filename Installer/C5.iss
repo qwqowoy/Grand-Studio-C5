@@ -41,7 +41,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 WizardStyle=modern
-SetupIconFile=..\build\dist\C5Live_artefacts\JuceLibraryCode\icon.ico
+SetupIconFile=..\assets\Grand.ico
 UninstallDisplayIcon={app}\Grand.ico
 LicenseFile=..\build\stage\LICENSE
 Compression=lzma2/fast
@@ -52,6 +52,9 @@ RestartApplications=no
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "zh"; MessagesFile: "ChineseTraditional.isl"
+[Messages]
+en.SelectDirDesc=Choose a program folder. Shared samples also require 1.96 GB on the system drive.
+zh.SelectDirDesc=選擇程式目錄。共用採樣另需系統碟 1.96 GB 空間。
 [CustomMessages]
 en.AllParts=Complete
 zh.AllParts=完整安裝
@@ -59,8 +62,8 @@ en.ChooseParts=Custom
 zh.ChooseParts=自訂
 en.App=Standalone
 zh.App=獨立程式
-en.Sample=Shared stereo piano samples (required)
-zh.Sample=共用立體聲鋼琴採樣（必要）
+en.Sample=Shared stereo piano samples (required, 1.96 GB)
+zh.Sample=共用立體聲鋼琴採樣（必要，1.96 GB）
 en.Factory=Factory sounds (built in)
 zh.Factory=原廠音色（內建）
 en.Guide=User guide
@@ -82,7 +85,7 @@ Name: docs; Description: "{cm:Guide}"; Types: full
 Name: desktopicon; Description: "{cm:CreateDesktopIcon}"; Components: app
 [Files]
 Source: "..\build\dist\C5Live_artefacts\Release\Grand Studio C5.exe"; DestDir: "{app}"; Components: app; Flags: ignoreversion
-Source: "..\build\dist\C5Live_artefacts\JuceLibraryCode\icon.ico"; DestDir: "{app}"; DestName: "Grand.ico"; Flags: ignoreversion
+Source: "..\assets\Grand.ico"; DestDir: "{app}"; DestName: "Grand.ico"; Flags: ignoreversion
 Source: "..\build\dist\C5_artefacts\Release\VST3\Grand Studio C5.vst3\*"; DestDir: "{#Common}\VST3\Grand Studio C5.vst3"; Components: plugin; Flags: recursesubdirs ignoreversion
 Source: "..\build\stage\*"; DestDir: "{app}"; Excludes: "\docs\*"; Flags: recursesubdirs ignoreversion
 Source: "..\build\stage\docs\*"; DestDir: "{app}\docs"; Components: docs; Flags: recursesubdirs ignoreversion
@@ -93,13 +96,22 @@ Source: "{#Assets}\{#Lib}\SalamanderGrandPianoV3.sfz"; DestDir: "{#Samples}\{#Li
 [Icons]
 Name: "{#Menu}\{#Name}"; Filename: "{app}\{#Name}.exe"; WorkingDir: "{app}"; Components: app
 Name: "{#Desktop}\{#Name}"; Filename: "{app}\{#Name}.exe"; WorkingDir: "{app}"; Tasks: desktopicon; Components: app
-Name: "{#Menu}\{cm:Guide} - C5"; Filename: "{app}\docs\{code:Guide}"; Components: docs
-Name: "{#Menu}\{cm:UninstallProgram,{#Name}}"; Filename: "{uninstallexe}"
+Name: "{#Menu}\Grand Studio C5 - Guide"; Filename: "{app}\docs\{code:Guide}"; Components: docs
+Name: "{#Menu}\Uninstall Grand Studio C5"; Filename: "{uninstallexe}"
 [Run]
 Filename: "{app}\{#Name}.exe"; WorkingDir: "{app}"; Components: app; Flags: postinstall nowait skipifsilent
 Filename: "{app}\docs\{code:Guide}"; Description: "{cm:Guide}"; Components: docs; Flags: shellexec postinstall nowait skipifsilent unchecked
 Filename: "{#Site}"; Description: "{cm:Home}"; Flags: shellexec postinstall nowait skipifsilent unchecked
 [Code]
+function NeedWave(Name, Digest: String): Boolean;
+var Path: String;
+begin
+  Path := ExpandConstant('{#Samples}\{#Lib}\48khz24bit\') + Name;
+  Result := True;
+  if FileExists(Path) then
+    Result := CompareText(GetSHA256OfFile(Path), Digest) <> 0;
+end;
+
 function Guide(Param: String): String;
 begin
   if ActiveLanguage = 'zh' then Result := 'QUICK_START.zh-TW.html' else Result := 'QUICK_START.en.html';

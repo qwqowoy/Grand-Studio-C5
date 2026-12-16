@@ -1,5 +1,11 @@
 # Grand Studio C5 v0.1.0 — Developer Preview
 
+**Icon Update · v0.1.0-icon.1**
+
+Download the Windows x64 Setup below for the updated Standalone, installer and shortcut icon. This build uses consistent Start menu names across languages and skips unchanged WAV files on reinstall. File names and the Windows version remain 0.1.0. No changes to piano voicing or DSP.
+
+請下載本頁的 Windows x64 Setup，取得新版程式、安裝檔及捷徑圖示。此版統一不同語言的開始功能表捷徑名稱，重裝時略過內容相同的 WAV。檔名與 Windows 版本仍為 0.1.0，整音及 DSP 維持原樣。
+
 Not just a sample library. An instrument.
 
 Play the Yamaha C5 recordings in Standalone or VST3. Edit 88 keys, match keyboard velocity, shape reverb and recall 32 user sounds. Standalone restores your session. Factory voicing is still in progress.
