@@ -12,7 +12,7 @@ Grand Studio C5 是一款以鋼琴演奏者及舞台演奏需求為核心設計�
 
 ## 安裝與演奏
 
-[Windows x64 安裝程式與校驗值](https://github.com/qwqowoy/Grand-Studio-C5/releases/tag/v0.1.0-icon.1) · [使用手冊](docs/USER_GUIDE.zh-TW.md) · [英文版](docs/USER_GUIDE.en.md)
+[下載 Windows x64 完整安裝程式 · 1.44 GB](https://github.com/qwqowoy/Grand-Studio-C5/releases/download/v0.1.0-icon.1/GrandStudioC5-v0.1.0-Windows-x64-Setup.exe) · [校驗值與發行說明](https://github.com/qwqowoy/Grand-Studio-C5/releases/tag/v0.1.0-icon.1) · [使用手冊](docs/USER_GUIDE.zh-TW.md) · [英文版](docs/USER_GUIDE.en.md)
 
 請選 GrandStudioC5-v0.1.0-Windows-x64-Setup.exe。預覽版未簽章，可能出現 SmartScreen 提示。先核對 SHA-256，再執行安裝。完整安裝含共用採樣，完成後可離線使用。軟體開啟後選音訊設定、裝置、MIDI 鍵盤與緩衝區，按套用。音訊介面支援時可從 ASIO 44.1 kHz / 128 samples 起試。
 

@@ -14,7 +14,7 @@ Developed in Taiwan with AI-assisted software engineering and pianist-led voicin
 
 ## Play on Windows
 
-[Windows x64 Setup and checksums](https://github.com/qwqowoy/Grand-Studio-C5/releases/tag/v0.1.0-icon.1) · [User guide](docs/USER_GUIDE.en.md) · [繁體中文手冊](docs/USER_GUIDE.zh-TW.md)
+[Download Windows x64 Setup.exe · 1.44 GB](https://github.com/qwqowoy/Grand-Studio-C5/releases/download/v0.1.0-icon.1/GrandStudioC5-v0.1.0-Windows-x64-Setup.exe) · [Checksums and release notes](https://github.com/qwqowoy/Grand-Studio-C5/releases/tag/v0.1.0-icon.1) · [User guide](docs/USER_GUIDE.en.md) · [繁體中文手冊](docs/USER_GUIDE.zh-TW.md)
 
 Choose GrandStudioC5-v0.1.0-Windows-x64-Setup.exe. This preview is unsigned. SmartScreen may warn. Verify SHA-256 before running Setup. It includes the shared samples for offline play. Open Audio, choose your stereo output and MIDI input, then Apply. Try ASIO at 44.1 kHz and 128 samples if available.
 
