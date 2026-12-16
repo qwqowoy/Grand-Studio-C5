@@ -1,0 +1,30 @@
+name: Assemble verified Windows installer
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == 'qwqowoy/Grand-Studio-C5' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TAG: v0.1.0-icon.1
+      FILE: GrandStudioC5-v0.1.0-Windows-x64-Setup.exe
+      SHA: 8c5bdeb3255290f278ecdc94d92c01150869d447987f5a8a6732e7b103c8c353
+    steps:
+      - name: Join public parts and verify against original installer
+        run: |
+          for part in {001..012}; do
+            curl --fail --location --silent --show-error --retry 4 -o "$FILE.$part" "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE.$part"
+          done
+          cat "$FILE".??? > "$FILE"
+          echo "$SHA  $FILE" | sha256sum -c -
+      - name: Add installer without overwriting existing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "$FILE" --repo "$GITHUB_REPOSITORY"
+      - name: Verify public download
+        shell: bash
+        run: |
+          curl -fsSL --retry 4 -o download.exe "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE"
+          echo "$SHA  download.exe" | sha256sum -c -
